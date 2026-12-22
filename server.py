@@ -47,7 +47,7 @@ def on_message(client, userdata, message):
     # cybershield/DEVICE_ID/screen/frame
     if (
         len(parts) != 4
-        or parts[0] != "cybershield"
+        or parts[0] != "cyber--shield"
         or parts[2] != "screen"
         or parts[3] != "frame"
     ):
@@ -146,7 +146,7 @@ if __name__ == "__main__":
 
     mqtt_client.loop_start()
 
-    print("[CyberShield] Screen receiver starting")
+    print("[cyber--shield] Screen receiver starting")
 
     try:
         app.run(
