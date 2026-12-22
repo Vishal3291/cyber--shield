@@ -17,7 +17,7 @@ MQTT_USERNAME = os.getenv("MQTT_USERNAME", "")
 MQTT_PASSWORD = os.getenv("MQTT_PASSWORD", "")
 MQTT_TOPIC = os.getenv(
     "MQTT_TOPIC",
-    "cybershield/+/screen/frame"
+    "cyber--shield/+/screen/frame"
 )
 
 MAX_FRAME_SIZE = int(os.getenv("MAX_FRAME_SIZE", "1000000"))
