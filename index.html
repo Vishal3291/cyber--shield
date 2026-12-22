@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CyberShield | Screen Monitor</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #07111f;
+    color: #e5f0ff;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    background: #101e32;
+    padding: 20px;
+    border-bottom: 1px solid #1d3954;
+}
+
+h1 {
+    margin: 0;
+    color: #00e5a8;
+}
+
+main {
+    padding: 20px;
+}
+
+.panel {
+    background: #101e32;
+    padding: 20px;
+    border: 1px solid #1d3954;
+    border-radius: 12px;
+    margin-bottom: 20px;
+}
+
+select, button {
+    padding: 12px;
+    border-radius: 6px;
+    border: 1px solid #31516d;
+    background: #172b45;
+    color: white;
+}
+
+button {
+    cursor: pointer;
+    background: #007e67;
+}
+
+#screen {
+    display: block;
+    width: 100%;
+    max-height: 75vh;
+    object-fit: contain;
+    background: #000;
+    border-radius: 8px;
+    margin-top: 15px;
+}
+
+.status {
+    color: #00e5a8;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>CYBERSHIELD</h1>
+    <p>Authorized Android Screen Monitoring</p>
+</header>
+
+<main>
+
+    <div class="panel">
+        <h2>Connected Devices</h2>
+
+        <select id="devices">
+            <option value="">Select device</option>
+        </select>
+
+        <button onclick="connectScreen()">
+            Connect Screen
+        </button>
+
+        <p id="status" class="status">
+            Waiting for device...
+        </p>
+    </div>
+
+    <div class="panel">
+        <h2>Live Screen Preview</h2>
+
+        <img id="screen" alt="Android screen preview">
+    </div>
+
+</main>
+
+<script>
+const deviceSelect = document.getElementById("devices");
+const screen = document.getElementById("screen");
+const statusText = document.getElementById("status");
+
+async function refreshDevices() {
+    try {
+        const response = await fetch("/api/devices");
+        const data = await response.json();
+
+        const previous = deviceSelect.value;
+
+        deviceSelect.innerHTML =
+            '<option value="">Select device</option>';
+
+        Object.keys(data.devices).forEach(id => {
+            const option = document.createElement("option");
+            option.value = id;
+            option.textContent = id;
+            deviceSelect.appendChild(option);
+        });
+
+        if (data.devices[previous]) {
+            deviceSelect.value = previous;
+        }
+    } catch (error) {
+        statusText.textContent = "Server connection error";
+    }
+}
+
+function connectScreen() {
+    const id = deviceSelect.value;
+
+    if (!id) {
+        statusText.textContent = "Select a device first";
+        return;
+    }
+
+    screen.src =
+        "/stream/" + encodeURIComponent(id);
+
+    statusText.textContent =
+        "Connected to " + id;
+}
+
+refreshDevices();
+setInterval(refreshDevices, 3000);
+</script>
+
+</body>
+</html>
